@@ -88,7 +88,7 @@ Copy `.env.local.example` → `.env.local` (`.env*` is gitignored).
 | `NEXT_PUBLIC_SANITY_API_VERSION` | ✅ | Sanity API version |
 | `SANITY_API_TOKEN` | ✅ | Server-side Sanity token (admin auth) |
 | `NEXT_PUBLIC_SITE_URL` | – | Sitemap base URL (defaults to https://fujifenix.com) |
-| `NEXT_PUBLIC_GA_ID` | ✅ | GA4 ID (`G-K8N55C390S`) — also hardcoded in `layout.tsx` |
+| `NEXT_PUBLIC_GA_ID` | ✅ | GA4 ID (`G-HEG2PZ0HQS`) — also hardcoded in `layout.tsx` |
 | `FORMSPREE_ENDPOINT` | – | Contact form endpoint |
 | `NEXT_PUBLIC_SOCKET_URL` | – | Socket.io URL (defaults to wss://socket.fujifenix.com) |
 
@@ -105,7 +105,7 @@ Copy `.env.local.example` → `.env.local` (`.env*` is gitignored).
 | **Auth** | NextAuth v5 + 2FA (TOTP via otplib) + bcryptjs |
 | **Realtime** | Socket.io (real-time admin notifications) |
 | **Forms** | react-hook-form + Zod |
-| **Analytics** | GA4 (`G-K8N55C390S`) + recharts (dashboard) |
+| **Analytics** | GA4 (`G-HEG2PZ0HQS`) + recharts (dashboard) |
 
 ---
 
@@ -140,7 +140,7 @@ Implemented and verified:
 - **robots.txt** — crawl rules + sitemap ref
 - **JSON-LD** — Organization, LocalBusiness, WebSite, Product, FAQ, BreadcrumbList
 - **Per-page metadata** — titles/descriptions from Sanity, canonical URLs
-- **GA4** `G-K8N55C390S` + **Google Search Console** verification tag in `layout.tsx`
+- **GA4** `G-HEG2PZ0HQS` + **Google Search Console** verification tag in `layout.tsx`
 - **308 redirects** for 5 legacy URLs (link equity preserved)
 - **Image safety** — `lib/safeImageUrl` normalizes gallery paths (fixes `_next/image` 400s)
 - **404** — `robots: noindex`

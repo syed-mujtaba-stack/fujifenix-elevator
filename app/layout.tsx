@@ -142,7 +142,7 @@ export default function RootLayout({
         <CountrySuggestion />
 
         {/* Google Analytics 4 */}
-        <GoogleAnalytics gaId="G-K8N55C390S" />
+        <GoogleAnalytics gaId="G-HEG2PZ0HQS" />
       </body>
     </html>
   );
