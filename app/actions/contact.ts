@@ -1,5 +1,7 @@
 "use server";
 
+import { createTransport } from "nodemailer";
+
 export interface ContactPayload {
   name: string;
   email: string;
@@ -22,42 +24,69 @@ export interface ActionResult {
 
 /**
  * Handles both the /contact form and the /cta quote form.
- * Submits via mailto-compatible approach using fetch to a simple
- * email relay (Formspree). Replace FORMSPREE_ENDPOINT with your
- * actual endpoint, or swap the fetch block for any email service
- * (SendGrid, Resend, Nodemailer, etc.).
- *
- * If no FORMSPREE_ENDPOINT env var is set, the action still
- * returns success so the UI works during development.
+ * Sends transactional email through the configured SMTP provider
+ * (Hostinger SMTP in the current setup) using Nodemailer.
  */
 export async function submitContact(payload: ContactPayload): Promise<ActionResult> {
-  const endpoint = process.env.FORMSPREE_ENDPOINT;
+  const smtpHost = process.env.SMTP_HOST || "smtp.hostinger.com";
+  const smtpPort = Number(process.env.SMTP_PORT || 465);
+  const smtpUser = process.env.SMTP_USER || "info@fujifenix.com";
+  const smtpPass = process.env.SMTP_PASS;
+  const from = process.env.CONTACT_FROM_EMAIL || smtpUser;
+  const to = process.env.CONTACT_TO_EMAIL || smtpUser;
+  const smtpSecure = process.env.SMTP_SECURE
+    ? process.env.SMTP_SECURE === "true"
+    : smtpPort === 465;
 
-  if (!endpoint) {
-    // No endpoint configured — succeed silently in dev / preview
-    console.log("[contact] No FORMSPREE_ENDPOINT set. Payload:", payload);
-    return { success: true };
+  if (!smtpPass) {
+    return { success: false, error: "Email service is not configured." };
   }
 
-  try {
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
+  const transporter = createTransport({
+    host: smtpHost,
+    port: smtpPort,
+    secure: smtpSecure,
+    auth: {
+      user: smtpUser,
+      pass: smtpPass,
+    },
+  });
 
-    if (!res.ok) {
-      const data = await res.json().catch(() => ({}));
-      const msg = (data as { error?: string }).error ?? `HTTP ${res.status}`;
-      return { success: false, error: msg };
-    }
+  const subject = payload.subject
+    ? `Fuji Fenix Elevator Contact: ${payload.subject}`
+    : "Fuji Fenix Elevator Contact";
+
+  const lines: string[] = [
+    "New Fuji Fenix Elevator contact form submission.",
+    "",
+    `Name: ${payload.name}`,
+    `Email: ${payload.email}`,
+    `Phone: ${payload.phone || "-"}`,
+    `Country: ${payload.country || "-"}`,
+    `City: ${payload.city || "-"}`,
+    `Subject: ${payload.subject || "-"}`,
+  ];
+
+  if (payload.projectType) lines.push(`Project type: ${payload.projectType}`);
+  if (payload.floors) lines.push(`Floors: ${payload.floors}`);
+  if (payload.units) lines.push(`Units: ${payload.units}`);
+
+  lines.push("", "Message:", payload.message);
+
+  const text = lines.join("\n");
+
+  try {
+    const info = await transporter.sendMail({
+      from: `"Fuji Fenix Elevator" <${from}>`,
+      to,
+      replyTo: `"${payload.name}" <${payload.email}>`,
+      subject,
+      text,
+    });
 
     return { success: true };
   } catch (err) {
-    console.error("[contact] Submission error:", err);
+    console.error("[contact] Nodemailer submission error:", err);
     return { success: false, error: "Network error. Please try again or contact us directly." };
   }
 }
