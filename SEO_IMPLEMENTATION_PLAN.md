@@ -72,9 +72,8 @@ canonical: metadataBase.href
 **File:** `app/layout.tsx`
 
 **Actions:**
-- [ ] Already has `<GoogleAnalytics gaId="G-HEG2PZ0HQS" />` — verify it's loading correctly.
-- [ ] Install `@next/third-parties/google` if not already: `npm i @next/third-parties google`
-- [ ] Connect GA4 to Google Search Console for keyword + conversion data.
+- [x] Google Tag Manager container `GTM-T327GH45` added via `next/script` with `strategy="beforeInteractive"` in `app/layout.tsx` (site-wide, immediately after `<head>`, single Google tag per page).
+- [ ] Connect GA4 (measurement ID `G-HEG2PZ0HQS`) to Google Search Console for keyword + conversion data.
 - [ ] Add GSC verification meta tag (already in layout: `QCYK7KIg9f2yKjSAsu63MtlI0zIRtadlunap1k7rzJY`).
 
 #### 1.4 Improve Sitemap Accuracy

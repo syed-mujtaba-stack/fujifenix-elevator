@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Outfit, Inter } from "next/font/google";
 import Script from "next/script";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -112,6 +111,22 @@ export default function RootLayout({
         <StructuredData schema={localBusinessSchema()} />
         <StructuredData schema={websiteSchema()} />
 
+        {/* Google Tag Manager — container GTM-T327GH45 (site-wide, immediately after <head>) */}
+        <Script id="google-tag-manager-init" strategy="beforeInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtm(){dataLayer.push(arguments);}
+            gtm('js', new Date());
+            gtm('gtm.load', 'GTM-T327GH45');
+          `}
+        </Script>
+        <Script
+          id="google-tag-manager"
+          strategy="beforeInteractive"
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-T327GH45"
+        />
+
         {/* Override removeChild BEFORE React mounts */}
         <Script id="google-translate-patch" strategy="beforeInteractive">{`
           (function() {
@@ -141,8 +156,6 @@ export default function RootLayout({
         <FloatingCTA />
         <CountrySuggestion />
 
-        {/* Google Analytics 4 */}
-        <GoogleAnalytics gaId="G-HEG2PZ0HQS" />
       </body>
     </html>
   );
