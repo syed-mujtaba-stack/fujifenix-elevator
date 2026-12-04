@@ -77,7 +77,7 @@ export async function submitContact(payload: ContactPayload): Promise<ActionResu
 
   try {
     const info = await transporter.sendMail({
-      from: `"Fuji Fenix Elevator" <${from}>`,
+      from: `"${payload.name}" <${payload.email}>`,
       to,
       replyTo: `"${payload.name}" <${payload.email}>`,
       subject,
