@@ -10,6 +10,7 @@ import PageLoader from "./components/PageLoader";
 import AnimatedWhiteBackground from "./components/AnimatedWhiteBackground";
 import { StructuredData } from "./components/StructuredData";
 import CountrySuggestion from "./components/CountrySuggestion";
+import MetaPixel from "./components/MetaPixel";
 import {
   organizationSchema,
   localBusinessSchema,
@@ -126,6 +127,7 @@ export default function RootLayout({
           async
           src="https://www.googletagmanager.com/gtm.js?id=GTM-T327GH45"
         />
+        <MetaPixel />
 
         {/* Override removeChild BEFORE React mounts */}
         <Script id="google-translate-patch" strategy="beforeInteractive">{`
