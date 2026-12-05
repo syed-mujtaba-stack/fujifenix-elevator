@@ -75,12 +75,16 @@ export async function submitContact(payload: ContactPayload): Promise<ActionResu
 
   const text = lines.join("\n");
 
+  const safeName = payload.name.replace(/[\r\n"]+/g, " ").trim() || "Website Visitor";
+  const safeEmail = payload.email.replace(/[\r\n]+/g, "").trim();
+  const safeSubject = subject.replace(/[\r\n]+/g, " ").trim();
+
   try {
-    const info = await transporter.sendMail({
-      from: `"${payload.name}" <${payload.email}>`,
+    await transporter.sendMail({
+      from: `"${safeName} (${safeEmail})" <${from}>`,
       to,
-      replyTo: `"${payload.name}" <${payload.email}>`,
-      subject,
+      replyTo: `"${safeName}" <${safeEmail}>`,
+      subject: safeSubject,
       text,
     });
 
