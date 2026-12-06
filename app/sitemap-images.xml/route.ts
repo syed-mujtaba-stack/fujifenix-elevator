@@ -11,6 +11,8 @@ import {
 } from "@/lib/markets";
 import { PRODUCT_FOCUSES } from "@/lib/product-focuses";
 import { BLOG_POSTS, blogPath } from "@/lib/blog-data";
+import { SERVICE_ITEMS } from "@/lib/services-data";
+import { DEVELOPERS, developerPath } from "@/lib/developers-data";
 
 export const revalidate = 3600;
 
@@ -36,6 +38,15 @@ const productsQuery = `
 `;
 
 type ImageEntry = { loc: string; title?: string; caption?: string };
+type ProductSitemapRow = {
+  slug?: string | null;
+  categorySlug?: string | null;
+  title?: string | null;
+  description?: string | null;
+  image?: unknown;
+  gallery?: { src?: string | null; alt?: string | null }[] | null;
+  technicalDrawings?: { title?: string | null; src?: string | null }[] | null;
+};
 
 const escapeXml = (value: string) =>
   value
@@ -91,7 +102,7 @@ const renderImages = (pageUrl: string, images: ImageEntry[]) => {
 
 export async function GET() {
   const [products] = await Promise.all([
-    client.fetch(productsQuery).catch(() => [] as any[]),
+    client.fetch<ProductSitemapRow[]>(productsQuery).catch(() => [] as ProductSitemapRow[]),
   ]);
 
   const entries: string[] = [];
@@ -160,6 +171,52 @@ export async function GET() {
     entries.push(renderImages(page.page, page.images));
   }
 
+  // Service hub + dedicated service landing pages
+  entries.push(
+    renderImages(`${BASE_URL}/services`, [
+      {
+        loc: absoluteUrl("/building-exterior.jpg"),
+        title: "Fuji Fenix Elevator & Escalator Services",
+        caption:
+          "Manufacturing, installation, modernization, maintenance, repair and shaft design consultation.",
+      },
+    ])
+  );
+  for (const service of SERVICE_ITEMS) {
+    entries.push(
+      renderImages(`${BASE_URL}/services/${service.slug}`, [
+        {
+          loc: absoluteUrl(service.heroImage),
+          title: service.title,
+          caption: service.metaDescription,
+        },
+      ])
+    );
+  }
+
+  // Developer team hub + individual developer profiles
+  entries.push(
+    renderImages(
+      `${BASE_URL}/developers`,
+      DEVELOPERS.map((dev) => ({
+        loc: absoluteUrl(dev.image),
+        title: `${dev.name} — ${dev.role}`,
+        caption: dev.shortBio,
+      }))
+    )
+  );
+  for (const dev of DEVELOPERS) {
+    entries.push(
+      renderImages(`${BASE_URL}${developerPath(dev.slug)}`, [
+        {
+          loc: absoluteUrl(dev.image),
+          title: `${dev.name} — ${dev.role}`,
+          caption: dev.seoDescription,
+        },
+      ])
+    );
+  }
+
   // Blog hub + article hero/inline images for Google Images.
   entries.push(
     renderImages(
@@ -191,30 +248,31 @@ export async function GET() {
   }
 
   // Product pages — Sanity main image + gallery + technical drawings
-  for (const product of products as any[]) {
+  for (const product of products) {
     if (!product.slug || !product.categorySlug) continue;
 
     const pageUrl = `${BASE_URL}/products/${product.categorySlug}/${product.slug}`;
     const images: ImageEntry[] = [];
+    const title = product.title || product.slug;
 
     const main = resolveStructuredImageUrl(product.image);
     if (main) {
-      images.push({ loc: main, title: product.title, caption: product.description || product.title });
+      images.push({ loc: main, title, caption: product.description || title });
     }
 
     for (const gallery of product.gallery || []) {
       if (gallery?.src) {
         images.push({
           loc: absoluteUrl(gallery.src),
-          title: gallery.alt || product.title,
-          caption: product.title,
+          title: gallery.alt || title,
+          caption: title,
         });
       }
     }
 
     for (const drawing of product.technicalDrawings || []) {
       if (drawing?.src) {
-        images.push({ loc: absoluteUrl(drawing.src), title: drawing.title || `${product.title} Technical Drawing` });
+        images.push({ loc: absoluteUrl(drawing.src), title: drawing.title || `${title} Technical Drawing` });
       }
     }
 

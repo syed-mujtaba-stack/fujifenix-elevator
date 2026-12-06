@@ -197,3 +197,26 @@ Total URLs: **135** | 12 batches of up to 12. Blog URLs were added after the cli
 - [ ] https://fujifenix.com/blog/passenger-home-freight-elevators - _Product guide_
 - [ ] https://fujifenix.com/blog/escalators-moving-walks-guide - _Product guide_
 - [ ] https://fujifenix.com/blog/elevator-export-documents-checklist - _Project guide_
+
+## Services priority (request indexing after deploy)
+
+- [ ] https://fujifenix.com/services - _Services hub_
+- [ ] https://fujifenix.com/services/elevator-manufacturing-supply - _Manufacturing & supply_
+- [ ] https://fujifenix.com/services/elevator-installation-commissioning - _Installation & commissioning_
+- [ ] https://fujifenix.com/services/elevator-modernization - _Modernization & upgrades_
+- [ ] https://fujifenix.com/services/elevator-maintenance - _Preventive maintenance_
+- [ ] https://fujifenix.com/services/elevator-repair - _Repair & 24/7 response_
+- [ ] https://fujifenix.com/services/elevator-design-consultation - _Traffic & shaft consultation_
+
+## Developers (team + individual profiles)
+
+- [ ] https://fujifenix.com/developers - _Development team hub_
+- [ ] https://fujifenix.com/developers/yusra-ateeq - _Yusra Ateeq profile_
+- [ ] https://fujifenix.com/developers/syed-mujtaba-abbas - _Syed Mujtaba Abbas profile_
+
+## AEO Comparison & Specification Guides (Blog)
+
+- [ ] https://fujifenix.com/blog/mrl-vs-machine-room-elevators - _MRL vs. machine-room comparison_
+- [ ] https://fujifenix.com/blog/elevator-shaft-size-pit-depth-chart - _Shaft size & pit depth guide_
+- [ ] https://fujifenix.com/blog/elevator-modernization-vs-replacement - _Modernization vs. replacement_
+- [ ] https://fujifenix.com/blog/hospital-bed-lift-vs-passenger-elevator - _Hospital bed vs. passenger lift_

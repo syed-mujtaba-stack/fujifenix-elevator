@@ -1,10 +1,12 @@
 import Link from "next/link";
 import {
+  getMarket,
   getPriorityMarkets,
   marketPath,
   marketPriorityLabel,
 } from "@/lib/markets";
 import {
+  MANUFACTURING_BASE_MARKET,
   PRIORITY_TIER_COPY,
   PRIORITY_TIER_MARKETS,
   priorityMarketHref,
@@ -13,11 +15,11 @@ import {
 /**
  * Priority markets band on the home page.
  *
- * Tier 1 markets get full cards because they are the primary export and
- * sourcing targets. Tier 2 and tier 3 are exposed as compact link groups so
- * every priority country is one click from the highest-authority page.
+ * Highlights the China manufacturing base (/cn) alongside Tier 1, Tier 2 and
+ * Tier 3 priority export markets so every key market is one click from home.
  */
 export default function PriorityMarkets() {
+  const china = getMarket(MANUFACTURING_BASE_MARKET.slug);
   const tier1 = getPriorityMarkets(1);
 
   return (
@@ -35,14 +37,50 @@ export default function PriorityMarkets() {
           >
             TARGETED FOR
             <br />
-            <span className="text-[#0047BB]">EXPORT GROWTH</span>
+            <span className="text-[#0047BB]">GLOBAL &amp; CHINA GROWTH</span>
           </h2>
           <p className="body-text max-w-md text-slate-500">
-            Manufacturer and export sourcing, regional elevator and escalator
-            supply, and product and application demand — focused on eight priority
-            markets across South Asia, the Gulf and Africa.
+            Engineered and manufactured in Shanghai, China, with priority export
+            supply across South Asia, the Gulf, Africa and Asia-Pacific.
           </p>
         </div>
+
+        {china ? (
+          <div className="mb-px border border-slate-200 bg-[#071324] p-6 text-white md:p-8">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-2xl">
+                <div className="flex items-center gap-3">
+                  <span className="eyebrow text-[#60a5fa]">
+                    MANUFACTURING BASE · {china.region}
+                  </span>
+                </div>
+                <h3 className="heading mt-3 text-[clamp(22px,2.5vw,30px)] text-white">
+                  {china.country} — Shanghai Headquarters &amp; Factory Supply
+                </h3>
+                <p className="mt-2.5 text-[13.5px] leading-relaxed text-slate-300">
+                  {china.cities.join(" · ")} — Domestic project engineering and
+                  global export manufacturing from our Jinshan, Shanghai facility.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href={marketPath(china.slug)}
+                  className="inline-flex items-center gap-2 bg-[#0047BB] px-5 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-white hover:text-[#0047BB]"
+                >
+                  China Market Page
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+                <Link
+                  href="/blog/elevator-manufacturer-china-shanghai"
+                  className="inline-flex items-center gap-2 border border-white/25 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:border-white"
+                >
+                  Shanghai Manufacturing Guide
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        ) : null}
 
         <div className="grid gap-px overflow-hidden border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
           {tier1.map((market) => (

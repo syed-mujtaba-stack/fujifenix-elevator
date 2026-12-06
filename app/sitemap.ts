@@ -11,6 +11,8 @@ import {
   type MarketPriorityTier,
 } from "@/lib/market-priority";
 import { BLOG_POSTS, BLOG_UPDATED, blogPath } from "@/lib/blog-data";
+import { SERVICE_ITEMS } from "@/lib/services-data";
+import { DEVELOPERS, developerPath } from "@/lib/developers-data";
 
 const BASE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://fujifenix.com"
@@ -100,16 +102,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${BASE_URL}/developers`,
-      lastModified: lastMod("2026-11-12"),
-      changeFrequency: "yearly",
-      priority: 0.4,
+      lastModified: lastMod(),
+      changeFrequency: "monthly",
+      priority: 0.6,
     },
+    ...DEVELOPERS.map((developer) => ({
+      url: `${BASE_URL}${developerPath(developer.slug)}`,
+      lastModified: lastMod(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     {
       url: `${BASE_URL}/services`,
       lastModified: lastMod(),
-      changeFrequency: "monthly",
-      priority: 0.7,
+      changeFrequency: "weekly",
+      priority: 0.85,
     },
+    ...SERVICE_ITEMS.map((service) => ({
+      url: `${BASE_URL}/services/${service.slug}`,
+      lastModified: lastMod(),
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    })),
     {
       url: `${BASE_URL}/solutions`,
       lastModified: lastMod(),
@@ -253,15 +267,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   };
 
+  const chinaPrefix = `${BASE_URL}/cn`;
+  const isChinaUrl = (url: string) =>
+    url === chinaPrefix || url.startsWith(`${chinaPrefix}/`);
+
+  const chinaPages = {
+    countries: marketPages
+      .filter((page) => page.url === chinaPrefix)
+      .map((page) => ({ ...page, priority: 0.95 })),
+    focuses: marketFocusPages
+      .filter((page) => page.url.startsWith(`${chinaPrefix}/`))
+      .map((page) => ({ ...page, priority: 0.85 })),
+  };
+
   const tier1 = byTier(1);
   const tier2 = byTier(2);
   const tier3 = byTier(3);
-  const otherMarkets = byTier(null);
+  const otherMarketsRaw = byTier(null);
+  const otherMarkets = {
+    countries: otherMarketsRaw.countries.filter((p) => !isChinaUrl(p.url)),
+    focuses: otherMarketsRaw.focuses.filter((p) => !isChinaUrl(p.url)),
+  };
 
   return [
     staticPages[0], // home
     ...marketHub,
-    // Tier 1 export markets first: their pages are the crawl priority.
+    // Manufacturing base (China) + Tier 1 export markets first.
+    ...chinaPages.countries,
+    ...chinaPages.focuses,
     ...tier1.countries,
     ...tier1.focuses,
     ...staticPages.slice(1),

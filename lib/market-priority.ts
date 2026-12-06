@@ -36,6 +36,13 @@ export interface PriorityTierCopy {
   statLabel: string;
 }
 
+export const MANUFACTURING_BASE_MARKET: PriorityMarketRef = {
+  slug: "china",
+  name: "China",
+  shortName: "China",
+  code: "CN",
+};
+
 export const PRIORITY_TIER_MARKETS: Record<
   MarketPriorityTier,
   readonly PriorityMarketRef[]

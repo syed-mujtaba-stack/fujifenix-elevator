@@ -28,36 +28,42 @@ export const STATS = [
 
 export const SERVICE_OFFERINGS = [
   {
+    slug: "elevator-manufacturing-supply",
     icon: "factory",
     title: "Manufacturing & Supply",
     desc: "State-of-the-art production of elevators and escalators, engineered to order in our Shanghai facility and delivered on schedule.",
     bullets: ["Made-to-order systems", "ISO-certified production", "Global logistics"],
   },
   {
+    slug: "elevator-installation-commissioning",
     icon: "wrench",
     title: "Installation & Commissioning",
     desc: "Certified crews handle everything from shaft preparation to final handover — tested, tuned, and compliant from day one.",
     bullets: ["Certified install teams", "Precision commissioning", "Full compliance testing"],
   },
   {
+    slug: "elevator-modernization",
     icon: "refresh",
     title: "Modernization & Upgrades",
     desc: "Breathe new life into aging equipment — controllers, drives, cabins, and safety systems upgraded with minimal downtime.",
     bullets: ["Control system retrofits", "Cabin refurbishment", "Safety upgrades"],
   },
   {
+    slug: "elevator-maintenance",
     icon: "shield",
     title: "Maintenance & Servicing",
     desc: "Preventive maintenance programs that keep every unit running smoothly, quietly, and safely throughout its lifecycle.",
     bullets: ["Scheduled preventive care", "Genuine spare parts", "Performance audits"],
   },
   {
+    slug: "elevator-repair",
     icon: "bolt",
     title: "Repair & Emergency Response",
     desc: "Rapid-response technicians on call around the clock to diagnose and resolve breakdowns before they disrupt your building.",
     bullets: ["24/7 emergency hotline", "Fast dispatch", "Qualified technicians"],
   },
   {
+    slug: "elevator-design-consultation",
     icon: "compass",
     title: "Design Consultation",
     desc: "Traffic analysis, shaft planning, and bespoke cabin design — expert guidance from feasibility study to final specification.",

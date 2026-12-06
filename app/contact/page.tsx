@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "@/app/components/PageHero";
+import { StructuredData } from "@/app/components/StructuredData";
 import ContactContent from "./ContactContent";
 import {
   BRAND_KEYWORDS,
@@ -8,6 +9,7 @@ import {
   MARKET_KEYWORDS,
   seoKeywords,
 } from "@/lib/seo-keywords";
+import { breadcrumbSchema, contactPageSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Contact Fuji Fenix Elevator | Request a Quote & Engineering Consultation",
@@ -51,6 +53,13 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
+      <StructuredData schema={contactPageSchema()} />
+      <StructuredData
+        schema={breadcrumbSchema([
+          { name: "Home", url: "https://fujifenix.com" },
+          { name: "Contact", url: "https://fujifenix.com/contact" },
+        ])}
+      />
       <PageHero
         eyebrow="CONTACT US"
         title={["GET IN", "TOUCH"]}

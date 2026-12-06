@@ -1,7 +1,10 @@
 // lib/structured-data.ts — Pure schema functions (Server-safe, no "use client")
 
 import { SOCIAL_URLS } from "./social";
-import { PRIORITY_TIER_MARKETS } from "./market-priority";
+import {
+  MANUFACTURING_BASE_MARKET,
+  PRIORITY_TIER_MARKETS,
+} from "./market-priority";
 
 const BASE_URL = "https://fujifenix.com";
 
@@ -16,7 +19,38 @@ export function organizationSchema() {
     logo: `${BASE_URL}/FUJI%20FENIX%20(1).svg`,
     image: `${BASE_URL}/building-exterior.jpg`,
     description: "Total Solution for Vertical Transportation — High-performance passenger elevators, panoramic lifts, freight elevators, and escalators.",
+    foundingLocation: {
+      "@type": "Place",
+      name: "Shanghai, China",
+    },
+    knowsAbout: [
+      "Passenger Elevators",
+      "Machine-Room-Less (MRL) Elevators",
+      "High-Speed Elevators",
+      "Home & Villa Elevators",
+      "Hospital Bed Elevators",
+      "Panoramic Observation Elevators",
+      "Freight & Vehicle Elevators",
+      "Commercial Escalators & Moving Walks",
+      "Elevator Modernization & Preventive Maintenance",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Vertical Transportation Systems & Services",
+      itemListElement: [
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Elevator Manufacturing & Global Supply" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Elevator Installation & Commissioning" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Elevator Modernization & Upgrades" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Preventive Elevator & Escalator Maintenance" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Elevator Repair & 24/7 Emergency Support" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Elevator Traffic Analysis & Shaft Design Consultation" } },
+      ],
+    },
     areaServed: [
+      {
+        "@type": "Country",
+        name: MANUFACTURING_BASE_MARKET.name,
+      },
       ...PRIORITY_TIER_MARKETS[1].map((market) => ({
         "@type": "Country",
         name: market.name,
@@ -297,5 +331,97 @@ export function blogCollectionSchema() {
       "@type": "WebSite",
       "@id": `${BASE_URL}/#website`,
     },
+  };
+}
+
+/** Service schema for dedicated /services/[service] pages. */
+export function serviceSchema(service: {
+  slug: string;
+  title: string;
+  description: string;
+  image: string;
+  serviceType: string;
+}) {
+  const url = `${BASE_URL}/services/${service.slug}`;
+  const image = service.image.startsWith("http")
+    ? service.image
+    : `${BASE_URL}${service.image.startsWith("/") ? "" : "/"}${service.image}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: service.title,
+    serviceType: service.serviceType,
+    description: service.description,
+    url,
+    image,
+    provider: {
+      "@type": "Organization",
+      "@id": `${BASE_URL}/#organization`,
+      name: "Shanghai Fuji Fenix Elevator Co Ltd.",
+      url: BASE_URL,
+    },
+    areaServed: "Worldwide",
+  };
+}
+
+export function aboutPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${BASE_URL}/about#aboutpage`,
+    url: `${BASE_URL}/about`,
+    name: "About Fuji Fenix Elevator",
+    description:
+      "Shanghai Fuji Fenix Elevator Co Ltd. — vertical transportation engineering, manufacturing, testing, and global export delivery.",
+    inLanguage: "en",
+    isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+    mainEntity: { "@id": `${BASE_URL}/#organization` },
+  };
+}
+
+export function contactPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": `${BASE_URL}/contact#contactpage`,
+    url: `${BASE_URL}/contact`,
+    name: "Contact Fuji Fenix Elevator",
+    description:
+      "Request elevator and escalator quotations, hoistway layout drawings, and technical project consultation from Shanghai.",
+    inLanguage: "en",
+    isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+    mainEntity: { "@id": `${BASE_URL}/#organization` },
+  };
+}
+
+export function solutionsPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${BASE_URL}/solutions#solutions`,
+    url: `${BASE_URL}/solutions`,
+    name: "Industry Elevator & Escalator Solutions | Fuji Fenix",
+    description:
+      "Vertical transportation solutions engineered for residential towers, commercial offices, hospitals, and transit infrastructure.",
+    inLanguage: "en",
+    isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+    about: { "@id": `${BASE_URL}/#organization` },
+  };
+}
+
+export function projectsCollectionSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${BASE_URL}/projects#projects`,
+    url: `${BASE_URL}/projects`,
+    name: "Global Elevator Installation Projects | Fuji Fenix",
+    description:
+      "Representative residential, commercial, panoramic, and retail elevator and escalator installations.",
+    inLanguage: "en",
+    isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+    about: { "@id": `${BASE_URL}/#organization` },
   };
 }

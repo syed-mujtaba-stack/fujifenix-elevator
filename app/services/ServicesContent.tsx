@@ -151,7 +151,9 @@ function ServiceOfferings() {
                       className="heading mb-3 text-[#0f172a] transition-colors duration-300 group-hover:text-[#0047BB]"
                       style={{ fontSize: "clamp(18px, 2.2vw, 26px)" }}
                     >
-                      {s.title}
+                      <Link href={`/services/${s.slug}`} className="hover:underline">
+                        {s.title}
+                      </Link>
                     </h3>
                     <p className="body-text text-slate-500 max-w-xl" style={{ fontSize: "15px" }}>
                       {s.desc}
@@ -167,6 +169,14 @@ function ServiceOfferings() {
                         </li>
                       ))}
                     </ul>
+                    <Link
+                      href={`/services/${s.slug}`}
+                      className="mt-5 inline-flex items-center gap-2 eyebrow text-[#0047BB] transition-all duration-300 hover:gap-3"
+                      style={{ fontSize: "10px" }}
+                    >
+                      VIEW SERVICE DETAILS
+                      <span aria-hidden="true">→</span>
+                    </Link>
                   </div>
                 </article>
               </div>

@@ -19,11 +19,19 @@ export interface BlogFaq {
   answer: string;
 }
 
+export interface BlogTable {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface BlogSection {
   id: string;
   heading: string;
+  directAnswer?: string;
   paragraphs: string[];
   bullets?: string[];
+  table?: BlogTable;
   links?: BlogLink[];
   image?: {
     src: string;
@@ -52,7 +60,7 @@ export interface BlogPost {
   related: BlogLink[];
 }
 
-export const BLOG_UPDATED = "2026-11-22";
+export const BLOG_UPDATED = "2026-12-06";
 
 export function blogPath(slug: string) {
   return `/blog/${slug}`;
@@ -792,6 +800,316 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: "Elevator supplier guide for Pakistan, UAE and Saudi Arabia", href: blogPath("elevator-supplier-pakistan-uae-saudi-arabia") },
       { label: "Escalator and moving walk guide", href: blogPath("escalators-moving-walks-guide") },
       { label: "Contact the project team", href: "/contact" },
+    ],
+  },
+  {
+    slug: "mrl-vs-machine-room-elevators",
+    category: "Engineering comparison",
+    title: "MRL vs. Machine-Room Elevators: Pit, Overhead, Speed & Cost Guide",
+    seoTitle: "MRL vs Machine Room Elevator | Pit, Speed & Building Guide",
+    description:
+      "Compare Machine-Room-Less (MRL) and machine-room traction elevators by building height, rated speed, roof clearance, acoustic isolation, maintenance access and total project cost.",
+    heroImage: "/hero-elevator.jpg",
+    heroAlt: "Modern passenger elevator installation comparing MRL and machine-room systems",
+    datePublished: "2026-12-06",
+    dateModified: "2026-12-06",
+    author: "Fuji Fenix Elevator",
+    readingMinutes: 6,
+    focusKeyphrase: "MRL vs machine room elevator",
+    keywords: [
+      "MRL vs machine room elevator",
+      "machine room less elevator",
+      "MRL elevator advantages",
+      "machine room elevator speed",
+      "MRL elevator overhead clearance",
+      "elevator shaft planning",
+    ],
+    takeaways: [
+      "MRL elevators remove the rooftop penthouse room by mounting a compact PM gearless machine inside the hoistway.",
+      "Machine-room elevators are preferred for high-rise speeds (above 2.5 m/s), heavy continuous duty, and simplified machine-room rescue access.",
+      "Roof height restrictions, slab reaction loads, and local inspection codes determine which architecture lowers total construction cost.",
+    ],
+    sections: [
+      {
+        id: "direct-comparison",
+        heading: "What is the difference between MRL and machine-room elevators?",
+        directAnswer:
+          "A Machine-Room-Less (MRL) elevator mounts its gearless traction machine and controller inside the top of the hoistway, eliminating the rooftop machine room. A machine-room elevator places the traction machine and control cabinet in a dedicated room above the shaft, supporting higher speeds, heavier capacities, and easier technician access in tall towers.",
+        paragraphs: [
+          "Architects and developers frequently compare MRL and machine-room traction elevators during schematic design because the choice affects structural roof slabs, rentable floor area, acoustic isolation, and fire/rescue clearances.",
+        ],
+        table: {
+          caption: "Side-by-side comparison of MRL vs. machine-room traction elevators",
+          headers: ["Parameter", "MRL (Machine-Room-Less)", "Machine-Room (MR) Traction"],
+          rows: [
+            ["Typical Building Height", "Low- to mid-rise (up to ~60–90 m)", "Mid-rise to super high-rise (60 m+)"],
+            ["Typical Speed Range", "1.0 – 2.5 m/s", "1.0 – 6.0 m/s+"],
+            ["Typical Load Range", "450 kg – 2,000 kg", "630 kg – 5,000 kg"],
+            ["Rooftop Machine Room", "Not required (saves roof height & civil cost)", "Required above or beside shaft"],
+            ["Control Cabinet Location", "Landing door frame or adjacent closet", "Dedicated ventilated machine room"],
+            ["Best Fit Projects", "Apartments, boutique hotels, villas, offices", "High-rise towers, hospitals, heavy freight"],
+          ],
+        },
+        links: [
+          { label: "Passenger elevator systems", href: "/products/elevators/passenger-elevator-cabin" },
+          { label: "High-speed elevators", href: "/products/elevators/high-speed-elevators" },
+        ],
+      },
+      {
+        id: "when-to-choose",
+        heading: "When should a project specify MRL vs. machine-room?",
+        paragraphs: [
+          "Choose an MRL system when municipal height limits restrict a rooftop penthouse, when maximizing leasable top-floor space matters, or for residential and mid-rise commercial projects up to roughly 20–25 stops.",
+          "Choose a machine-room system when rated speeds exceed 2.5 m/s, when heavy freight or hospital bed traffic demands larger machine frames and heat dissipation, or when facility teams prefer direct walk-in access for drive servicing and manual brake rescue.",
+        ],
+        links: [
+          { label: "Request shaft design consultation", href: "/services/elevator-design-consultation" },
+          { label: "China manufacturing guide", href: "/blog/elevator-manufacturer-china-shanghai" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is an MRL elevator cheaper than a machine-room elevator?",
+        answer:
+          "For low- and mid-rise buildings, MRL systems often reduce total building cost because no concrete penthouse room is constructed on the roof. Equipment pricing itself varies by speed, capacity, and finish.",
+      },
+      {
+        question: "Can MRL elevators be used in high-rise buildings?",
+        answer:
+          "MRL traction elevators typically serve up to 2.5 m/s. Above that speed or in tall commercial towers, dedicated machine rooms provide better thermal management, motor sizing, and multi-car group dispatch access.",
+      },
+      {
+        question: "Do MRL elevators require special maintenance access?",
+        answer:
+          "Yes. Inspection panels and emergency brake-release controls are positioned cleanly at the top landing controller cabinet so certified technicians can perform checks safely without a rooftop room.",
+      },
+    ],
+    related: [
+      { label: "Elevator shaft size & pit depth guide", href: blogPath("elevator-shaft-size-pit-depth-chart") },
+      { label: "Design consultation services", href: "/services/elevator-design-consultation" },
+      { label: "Contact engineering", href: "/contact" },
+    ],
+  },
+  {
+    slug: "elevator-shaft-size-pit-depth-chart",
+    category: "Specification guide",
+    title: "Elevator Shaft Size, Pit Depth & Load Capacity Guide (320 kg – 5,000 kg)",
+    seoTitle: "Elevator Shaft Size, Pit Depth & Capacity Chart | Fuji Fenix",
+    description:
+      "Reference planning ranges for residential, passenger, hospital bed and freight elevator hoistway dimensions, pit depths, overhead clearances and door widths.",
+    heroImage: "/about-lobby.jpg",
+    heroAlt: "Architectural elevator lobby and shaft planning reference",
+    datePublished: "2026-12-06",
+    dateModified: "2026-12-06",
+    author: "Fuji Fenix Elevator",
+    readingMinutes: 7,
+    focusKeyphrase: "elevator shaft size and pit depth",
+    keywords: [
+      "elevator shaft size",
+      "elevator pit depth",
+      "elevator overhead clearance",
+      "passenger elevator dimensions",
+      "home elevator shaft dimensions",
+      "hospital bed lift dimensions",
+    ],
+    takeaways: [
+      "Always freeze exact hoistway width, depth, pit depth, and overhead height using approved project GA drawings before pouring concrete.",
+      "Home/villa lifts fit compact shafts, while hospital bed and freight lifts require deep cars and wide center-opening doors.",
+      "Higher rated speeds require deeper buffer pits and taller overhead clearances.",
+    ],
+    sections: [
+      {
+        id: "planning-chart",
+        heading: "What are standard elevator shaft sizes, pit depths and clearances?",
+        directAnswer:
+          "Typical passenger elevators (630–1,000 kg at 1.0–1.75 m/s) need roughly 1,800–2,200 mm shaft width, 1,900–2,300 mm depth, 1,400–1,600 mm pit depth, and 4,000–4,500 mm overhead clearance. Compact home lifts require less pit and overhead, while hospital bed and heavy freight lifts require substantially deeper shafts.",
+        paragraphs: [
+          "The ranges below help architects and developers estimate core dimensions during early feasibility studies. Final structural openings must always follow project-specific general arrangement (GA) drawings issued by Fuji Fenix engineers for the selected speed, counterweight position, and local safety code.",
+        ],
+        table: {
+          caption: "Indicative elevator planning ranges (confirm exact values on project GA drawings)",
+          headers: ["Application", "Typical Rated Load", "Typical Speed", "Indicative Pit Depth", "Indicative Door Opening"],
+          rows: [
+            ["Home / Villa Lift", "320 – 400 kg (4–5 persons)", "0.4 m/s", "300 – 1,100 mm", "700 – 800 mm"],
+            ["Passenger (Residential)", "630 – 800 kg (8–10 persons)", "1.0 – 1.75 m/s", "1,400 – 1,600 mm", "800 – 900 mm"],
+            ["Passenger (Commercial)", "1,000 – 1,600 kg (13–21 persons)", "1.5 – 2.5 m/s", "1,500 – 1,900 mm", "900 – 1,100 mm"],
+            ["High-Speed Tower", "1,350 – 2,000 kg", "3.0 – 6.0 m/s", "2,400 – 3,800 mm+", "1,100 – 1,200 mm"],
+            ["Hospital Bed Lift", "1,600 kg", "1.0 – 1.75 m/s", "1,500 – 1,700 mm", "1,100 – 1,200 mm"],
+            ["Freight / Goods Lift", "2,000 – 5,000 kg", "0.5 – 1.0 m/s", "1,500 – 1,800 mm", "1,400 – 2,200 mm"],
+          ],
+        },
+        links: [
+          { label: "Home elevators", href: "/products/elevators/home-elevators" },
+          { label: "Hospital bed elevators", href: "/products/elevators/hospital-bed-elevators" },
+          { label: "Freight elevators", href: "/products/elevators/freight-elevators" },
+        ],
+      },
+      {
+        id: "why-pit-and-overhead-vary",
+        heading: "Why do pit depth and overhead height increase with speed?",
+        paragraphs: [
+          "Faster elevators require longer braking distances, taller buffers, and greater top-of-car safety clearance when technicians work inside the hoistway. In retrofit projects with shallow pits or tight roof slabs, Fuji Fenix can review reduced-pit or adapted traction configurations where local building codes permit.",
+        ],
+        links: [
+          { label: "Get custom shaft GA drawings", href: "/services/elevator-design-consultation" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the minimum pit depth for a home villa elevator?",
+        answer:
+          "Compact residential home elevators can be engineered for shallow pits compared with high-speed commercial units, depending on the drive type and local safety code. Send your available slab depth for an exact GA check.",
+      },
+      {
+        question: "How wide should an elevator door be for wheelchair or stretcher access?",
+        answer:
+          "Passenger lifts serving wheelchair accessibility commonly use 900 mm clear openings, while hospital bed elevators require at least 1,100–1,200 mm clear door width and a deep cabin (~2,400 mm).",
+      },
+    ],
+    related: [
+      { label: "MRL vs. machine-room elevators", href: blogPath("mrl-vs-machine-room-elevators") },
+      { label: "Export documents checklist", href: blogPath("elevator-export-documents-checklist") },
+      { label: "Request quotation", href: "/cta" },
+    ],
+  },
+  {
+    slug: "elevator-modernization-vs-replacement",
+    category: "Lifecycle & ROI",
+    title: "Elevator Modernization vs. Full Replacement: Cost, Downtime & ROI",
+    seoTitle: "Elevator Modernization vs Full Replacement | Building Owner Guide",
+    description:
+      "Decide whether an aging commercial or residential elevator needs modular modernization or complete shaft replacement based on safety, downtime, spare parts and energy savings.",
+    heroImage: "/building-exterior.jpg",
+    heroAlt: "Commercial building elevator modernization planning",
+    datePublished: "2026-12-06",
+    dateModified: "2026-12-06",
+    author: "Fuji Fenix Elevator",
+    readingMinutes: 5,
+    focusKeyphrase: "elevator modernization vs replacement",
+    keywords: [
+      "elevator modernization vs replacement",
+      "when to modernize an elevator",
+      "elevator retrofit cost",
+      "elevator controller upgrade",
+      "elevator downtime modernization",
+    ],
+    takeaways: [
+      "Modular modernization retains sound guide rails and car frames, cutting civil demolition and building downtime.",
+      "Upgrading to PM gearless machines and VVVF door operators resolves the vast majority of age-related call-backs.",
+      "Full replacement makes sense when shaft layout, capacity, or speed must change completely.",
+    ],
+    sections: [
+      {
+        id: "comparison-table",
+        heading: "Should you modernize an existing elevator or replace it completely?",
+        directAnswer:
+          "Choose modernization when the hoistway guide rails and structural car sling are sound (typically 15–25 years old) and you want lower cost, minimal demolition, and staged downtime. Choose full replacement when changing rated capacity, widening doors, or replacing severely corroded structural steel.",
+        paragraphs: [
+          "Most elevator breakdowns trace back to obsolete relay/control boards, noisy geared motors, and worn landing door mechanisms — all of which can be replaced through modular modernization kits without tearing out hoistway rails.",
+        ],
+        table: {
+          caption: "Modernization vs. Full Replacement comparison for building owners",
+          headers: ["Decision Factor", "Modular Modernization", "Full Shaft Replacement"],
+          rows: [
+            ["Retained Components", "Guide rails, brackets, counterweight frame (if sound)", "None — complete new hoistway equipment"],
+            ["Civil Demolition", "Minimal to none", "Substantial (sills, jambs, pit/slab adjustments)"],
+            ["Typical Downtime", "Shorter, staged bank-by-bank", "Longer full-shaft shutdown"],
+            ["Energy & Ride Upgrade", "High (PM gearless + VVVF drives)", "Maximum (new system geometry)"],
+            ["Best Use Case", "Offices, hotels, apartments 15+ yrs old", "30+ yr systems, capacity/speed expansion"],
+          ],
+        },
+        links: [
+          { label: "Explore modernization services", href: "/services/elevator-modernization" },
+          { label: "Preventive maintenance plans", href: "/services/elevator-maintenance" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How long does elevator modernization take?",
+        answer:
+          "Depending on scope (controller/doors only vs. machine + cabin refurbishment), modular modernization typically takes a few weeks per shaft and is scheduled car-by-car in multi-elevator banks.",
+      },
+      {
+        question: "Does modernization improve elevator energy efficiency?",
+        answer:
+          "Yes. Replacing legacy geared AC drives with permanent-magnet gearless traction machines and VVVF inverters significantly lowers standby and running power consumption.",
+      },
+    ],
+    related: [
+      { label: "Elevator modernization service", href: "/services/elevator-modernization" },
+      { label: "Elevator repair & 24/7 response", href: "/services/elevator-repair" },
+    ],
+  },
+  {
+    slug: "hospital-bed-lift-vs-passenger-elevator",
+    category: "Healthcare & compliance",
+    title: "Hospital Bed Lift vs. Passenger Elevator: Dimensions & Priority Controls",
+    seoTitle: "Hospital Bed Elevator vs Passenger Lift | Dimensions & Controls",
+    description:
+      "Key engineering differences between hospital bed elevators and standard passenger lifts: cabin depth, door width, vibration control, hygiene finishes and emergency priority.",
+    heroImage: "/panoramic.jpg",
+    heroAlt: "Healthcare and commercial vertical transportation solutions",
+    datePublished: "2026-12-06",
+    dateModified: "2026-12-06",
+    author: "Fuji Fenix Elevator",
+    readingMinutes: 5,
+    focusKeyphrase: "hospital bed elevator vs passenger elevator",
+    keywords: [
+      "hospital bed elevator dimensions",
+      "hospital elevator vs passenger elevator",
+      "stretcher lift specifications",
+      "medical elevator supplier",
+      "bed lift priority control",
+    ],
+    takeaways: [
+      "Hospital bed elevators require elongated 1,600 kg cabins (~1,400 × 2,400 mm) and 1,100–1,200 mm doors for beds plus medical staff.",
+      "Standard passenger elevators are sized for standing occupancy and cannot accommodate rolling ICU beds safely.",
+      "Dedicated healthcare features include ultra-smooth VVVF leveling, antibacterial finishes, and emergency key priority bypass.",
+    ],
+    sections: [
+      {
+        id: "bed-vs-passenger",
+        heading: "How does a hospital bed elevator differ from a passenger elevator?",
+        directAnswer:
+          "A hospital bed elevator has a deep, narrow cabin (typically 1,600 kg, ~1,400 × 2,400 mm) and 1,100–1,200 mm doors so an ICU bed, monitoring trolley, and attendants fit without bumping walls. It also adds vibration-free leveling, antibacterial finishes, and nurse priority bypass controls.",
+        paragraphs: [
+          "Healthcare facilities should separate patient/bed circulation from general visitor traffic whenever building footprints allow, avoiding delays during emergency transfers.",
+        ],
+        table: {
+          caption: "Hospital Bed Lift vs. Standard Passenger Elevator comparison",
+          headers: ["Feature", "Hospital Bed Elevator", "Standard Passenger Elevator"],
+          rows: [
+            ["Rated Capacity", "1,600 kg (standard bed duty)", "630 – 1,350 kg"],
+            ["Cabin Shape", "Deep rectangular (~1,400 × 2,400 mm)", "Wider/square occupancy footprint"],
+            ["Clear Door Width", "1,100 – 1,200 mm (two-panel / center)", "800 – 1,100 mm"],
+            ["Leveling Accuracy", "Precision soft-start/stop (±3–5 mm)", "Standard passenger comfort"],
+            ["Special Controls", "Hospital priority key bypass & ARD rescue", "Standard collective selective dispatch"],
+          ],
+        },
+        links: [
+          { label: "Hospital bed elevators", href: "/products/elevators/hospital-bed-elevators" },
+          { label: "Healthcare vertical solutions", href: "/solutions" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can a standard passenger elevator carry a hospital stretcher?",
+        answer:
+          "Small passenger lifts (630–1,000 kg) cannot fit full hospital beds with attached medical equipment. Only dedicated deep-car bed lifts (typically 1,600 kg) or stretcher-rated configurations should be specified for clinical wards.",
+      },
+      {
+        question: "What happens to a hospital elevator during a building power outage?",
+        answer:
+          "Units can be integrated with hospital backup generator transfer logic plus Automatic Rescue Devices (ARD) to safely bring the car to the nearest landing and open doors.",
+      },
+    ],
+    related: [
+      { label: "Hospital bed elevator product", href: "/products/elevators/hospital-bed-elevators" },
+      { label: "Shaft size & pit depth guide", href: blogPath("elevator-shaft-size-pit-depth-chart") },
     ],
   },
 ];

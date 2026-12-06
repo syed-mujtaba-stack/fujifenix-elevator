@@ -211,6 +211,12 @@ export default async function BlogArticlePage({
                   </div>
 
                   <div className="mt-6 space-y-5 pl-0 md:pl-10">
+                    {section.directAnswer ? (
+                      <p className="border-l-2 border-[#0047BB] bg-slate-50 px-5 py-4 text-[15px] font-medium leading-[1.75] text-[#0f172a]">
+                        {section.directAnswer}
+                      </p>
+                    ) : null}
+
                     {section.paragraphs.map((paragraph) => (
                       <p
                         key={paragraph}
@@ -219,6 +225,56 @@ export default async function BlogArticlePage({
                         {paragraph}
                       </p>
                     ))}
+
+                    {section.table ? (
+                      <div className="overflow-x-auto border border-slate-200 bg-white">
+                        <table className="w-full min-w-[540px] border-collapse text-left">
+                          {section.table.caption ? (
+                            <caption className="sr-only">{section.table.caption}</caption>
+                          ) : null}
+                          <thead className="bg-[#071324] text-white">
+                            <tr>
+                              {section.table.headers.map((header) => (
+                                <th
+                                  key={header}
+                                  scope="col"
+                                  className="px-4 py-3 text-[11px] font-bold uppercase tracking-[0.12em]"
+                                >
+                                  {header}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-200">
+                            {section.table.rows.map((row, rowIndex) => (
+                              <tr
+                                key={`${section.id}-row-${rowIndex}`}
+                                className={rowIndex % 2 === 1 ? "bg-slate-50/70" : "bg-white"}
+                              >
+                                {row.map((cell, cellIndex) =>
+                                  cellIndex === 0 ? (
+                                    <th
+                                      key={`${rowIndex}-${cellIndex}`}
+                                      scope="row"
+                                      className="px-4 py-3.5 text-[13.5px] font-semibold text-[#0f172a]"
+                                    >
+                                      {cell}
+                                    </th>
+                                  ) : (
+                                    <td
+                                      key={`${rowIndex}-${cellIndex}`}
+                                      className="px-4 py-3.5 text-[13.5px] leading-relaxed text-slate-600"
+                                    >
+                                      {cell}
+                                    </td>
+                                  )
+                                )}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    ) : null}
 
                     {section.bullets ? (
                       <ul className="space-y-3 border border-slate-200 bg-slate-50 p-5 md:p-6">

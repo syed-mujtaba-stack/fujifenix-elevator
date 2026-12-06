@@ -120,5 +120,72 @@ Disallow: /login
 Disallow: /dashboard/
 Disallow: /admin/
 
+# AI Search & Generative Engines (GEO)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /studio/
+Disallow: /login
+Disallow: /dashboard/
+Disallow: /admin/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /studio/
+Disallow: /login
+Disallow: /dashboard/
+Disallow: /admin/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /studio/
+Disallow: /login
+Disallow: /dashboard/
+Disallow: /admin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /studio/
+Disallow: /login
+Disallow: /dashboard/
+Disallow: /admin/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /studio/
+Disallow: /login
+Disallow: /dashboard/
+Disallow: /admin/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /api/
+Disallow: /studio/
+Disallow: /login
+Disallow: /dashboard/
+Disallow: /admin/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /studio/
+Disallow: /login
+Disallow: /dashboard/
+Disallow: /admin/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /studio/
+Disallow: /login
+Disallow: /dashboard/
+Disallow: /admin/
+
+# LLM discovery index: https://fujifenix.com/llms.txt
+# Full LLM catalog: https://fujifenix.com/llms-full.txt
 Sitemap: https://fujifenix.com/sitemap.xml
 Sitemap: https://fujifenix.com/sitemap-images.xml

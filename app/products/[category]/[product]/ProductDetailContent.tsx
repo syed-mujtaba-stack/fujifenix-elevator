@@ -402,14 +402,26 @@ export default function ProductDetailContent({ product }: { product: ProductData
                       <div className="max-w-2xl">
                         <div className="bg-white border border-slate-200 shadow-[0_8px_24px_rgba(15,23,42,0.035)]">
                           <div className="bg-[#0047BB] px-6 py-4"><h3 className="eyebrow text-white">{group.title}</h3></div>
-                          <dl>
-                            {(group.items ?? []).map((item, i) => (
-                              <div key={item._key ?? item.label} className={`flex items-center justify-between gap-6 px-6 py-5 ${i > 0 ? "border-t border-slate-100" : ""}`}>
-                                <dt className="eyebrow text-slate-400">{item.label}</dt>
-                                <dd className="heading text-[#0f172a] text-right" style={{ fontSize: "17px" }}>{item.value}</dd>
-                              </div>
-                            ))}
-                          </dl>
+                          <table className="w-full border-collapse text-left">
+                            <thead className="sr-only">
+                              <tr>
+                                <th scope="col">Specification</th>
+                                <th scope="col">Value</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {(group.items ?? []).map((item, i) => (
+                                <tr key={item._key ?? item.label} className={i > 0 ? "border-t border-slate-100" : ""}>
+                                  <th scope="row" className="px-6 py-5 font-normal eyebrow text-slate-400">
+                                    {item.label}
+                                  </th>
+                                  <td className="px-6 py-5 heading text-[#0f172a] text-right" style={{ fontSize: "17px" }}>
+                                    {item.value}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
                         </div>
                       </div>
                     )}

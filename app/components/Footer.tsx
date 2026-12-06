@@ -4,7 +4,11 @@ import Link from "next/link";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { CONTACT } from "@/app/data/content";
-import { PRIORITY_TIER_MARKETS, priorityMarketHref } from "@/lib/market-priority";
+import {
+  MANUFACTURING_BASE_MARKET,
+  PRIORITY_TIER_MARKETS,
+  priorityMarketHref,
+} from "@/lib/market-priority";
 import Logo from "./Logo";
 import SocialLinks from "./SocialLinks";
 import WeChatQRButton from "./WeChatQR";
@@ -80,21 +84,26 @@ export default function Footer() {
         </div>
 
         <div>
-          <div className="eyebrow text-[#0047BB] mb-6">CAPABILITIES</div>
+          <div className="eyebrow text-[#0047BB] mb-6">SERVICES</div>
           <ul className="space-y-3">
-            {["Comprehensive Solutions", "Safety First", "Energy Efficiency", "After-Sales Support"].map(
-              (label) => (
-                <li key={label}>
-                  <Link
-                    href="/services"
-                    className="text-slate-400 hover:text-white transition-colors duration-200"
-                    style={{ fontSize: "14px" }}
-                  >
-                    {label}
-                  </Link>
-                </li>
-              )
-            )}
+            {[
+              { label: "Manufacturing & Supply", href: "/services/elevator-manufacturing-supply" },
+              { label: "Installation & Commissioning", href: "/services/elevator-installation-commissioning" },
+              { label: "Modernization & Upgrades", href: "/services/elevator-modernization" },
+              { label: "Maintenance & Servicing", href: "/services/elevator-maintenance" },
+              { label: "Repair & 24/7 Response", href: "/services/elevator-repair" },
+              { label: "Design Consultation", href: "/services/elevator-design-consultation" },
+            ].map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="text-slate-400 hover:text-white transition-colors duration-200"
+                  style={{ fontSize: "14px" }}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -134,7 +143,7 @@ export default function Footer() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="eyebrow text-slate-500 text-[10px]">KEY MARKETS</div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            {PRIORITY_TIER_MARKETS[1].map((market) => (
+            {[MANUFACTURING_BASE_MARKET, ...PRIORITY_TIER_MARKETS[1]].map((market) => (
               <Link
                 key={market.slug}
                 href={priorityMarketHref(market.code)}
@@ -176,25 +185,21 @@ export default function Footer() {
             <span className="eyebrow mr-2 text-slate-500 text-[10px]">
               DEVELOPED BY
             </span>
-            <a
-              href="https://yusraateeq-portfolio.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/developers/yusra-ateeq"
               className="text-slate-300 hover:text-white transition-colors duration-200"
-              aria-label="Yusra Ateeq portfolio"
+              aria-label="Yusra Ateeq developer profile"
             >
               Yusra Ateeq
-            </a>
+            </Link>
             <span className="text-slate-600"> and </span>
-            <a
-              href="https://www.syedmujtabaabbas.xyz/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/developers/syed-mujtaba-abbas"
               className="text-slate-300 hover:text-white transition-colors duration-200"
-              aria-label="Syed Mujtaba Abbas portfolio"
+              aria-label="Syed Mujtaba Abbas developer profile"
             >
               Syed Mujtaba Abbas
-            </a>
+            </Link>
           </p>
           <Link
             href="/developers"

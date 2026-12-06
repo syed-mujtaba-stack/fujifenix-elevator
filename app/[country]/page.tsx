@@ -158,6 +158,25 @@ export default async function CountryMarketPage({
                 </p>
               ))}
             </div>
+            {market.code === "CN" ? (
+              <div className="mt-6 border border-[#0047BB]/20 bg-[#f8fafc] p-5">
+                <span className="eyebrow text-[#0047BB]">
+                  Shanghai Manufacturing Base Guide
+                </span>
+                <p className="mt-2 text-[14px] leading-relaxed text-slate-600">
+                  Read our detailed factory overview covering Jinshan manufacturing
+                  workflows, export testing, technical drawings and project delivery
+                  from Shanghai.
+                </p>
+                <Link
+                  href="/blog/elevator-manufacturer-china-shanghai"
+                  className="mt-3 inline-flex items-center gap-2 border-b border-[#0047BB] pb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0047BB] transition-opacity hover:opacity-70"
+                >
+                  Elevator Manufacturer in China (Shanghai Guide)
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+              </div>
+            ) : null}
             <MarketNote className="mt-8" />
           </div>
 

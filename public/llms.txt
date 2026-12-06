@@ -1,0 +1,51 @@
+# Fuji Fenix Elevator (Shanghai Fuji Fenix Elevator Co Ltd.)
+
+> Manufacturer and global exporter of passenger elevators, home & villa lifts, high-speed elevators, panoramic observation lifts, hospital bed elevators, freight lifts, vehicle elevators, dumbwaiters, commercial escalators, and moving walks — engineered in Jinshan District, Shanghai, China.
+
+- Website: https://fujifenix.com
+- Headquarters & Factory: Building 2, No. 315 Weichang Road, Jinshan Zui Industrial Zone Economic Park, Jinshan District, Shanghai, China
+- Email: info@fujifenix.com
+- Phone: +86 157 5725 3279
+- Full Machine-Readable Catalog & Guide Index: https://fujifenix.com/llms-full.txt
+- XML Sitemap: https://fujifenix.com/sitemap.xml
+- Image Sitemap: https://fujifenix.com/sitemap-images.xml
+
+## Core Pages
+- [Home](https://fujifenix.com/): Company overview, manufacturing capabilities, featured products, and priority markets.
+- [About Fuji Fenix](https://fujifenix.com/about): Shanghai manufacturing background, safety standards, energy-efficient drives, and global delivery.
+- [Products Catalog](https://fujifenix.com/products): Full range of elevators, escalators, and moving walks.
+- [Industry Solutions](https://fujifenix.com/solutions): Vertical transportation for residential, commercial, healthcare, and public infrastructure.
+- [Projects](https://fujifenix.com/projects): Representative high-rise, retail, panoramic, and residential installations.
+- [Contact & Quotation](https://fujifenix.com/contact): Direct sales and engineering inquiry form.
+- [Start a Project (CTA)](https://fujifenix.com/cta): Detailed project specification quote form (floors, units, project type, city).
+
+## Core Services
+- [Services Overview](https://fujifenix.com/services): Lifecycle elevator and escalator services.
+- [Manufacturing & Global Supply](https://fujifenix.com/services/elevator-manufacturing-supply): Engineered-to-order Shanghai production, factory testing, and export documentation.
+- [Installation & Commissioning](https://fujifenix.com/services/elevator-installation-commissioning): Shaft audit, guide-rail alignment, drive tuning, and load commissioning.
+- [Modernization & Upgrades](https://fujifenix.com/services/elevator-modernization): Controller, PM gearless traction, VVVF door operator, and cabin retrofits.
+- [Maintenance & Servicing](https://fujifenix.com/services/elevator-maintenance): Scheduled preventive care and genuine OEM spare parts.
+- [Repair & 24/7 Emergency Response](https://fujifenix.com/services/elevator-repair): Root-cause fault diagnostics and express parts dispatch.
+- [Design Consultation](https://fujifenix.com/services/elevator-design-consultation): Traffic analysis, shaft & pit sizing, and GA drawings.
+
+## Priority Markets (22 Countries)
+- [Global Markets Hub](https://fujifenix.com/markets): Country pages with demand drivers, shipping ports, compliance notes, and FAQs.
+- [China Manufacturing Base (/cn)](https://fujifenix.com/cn): Shanghai manufacturing base and domestic/export engineering.
+- Tier 1 Export Markets: [Pakistan](/pk), [UAE](/ae), [Saudi Arabia](/sa), [Kenya](/ke), [Ethiopia](/et), [South Africa](/za), [Nigeria](/ng), [Tanzania](/tz).
+- Tier 2 & 3 Markets: [Bangladesh](/bd), [Qatar](/qa), [Oman](/om), [Kuwait](/kw), [Indonesia](/id), [Malaysia](/my), [Vietnam](/vn), [Thailand](/th), [Philippines](/ph), plus [India](/in), [Japan](/jp), [South Korea](/kr), [Singapore](/sg).
+
+## Editorial & Engineering Guides
+- [Buying & Technical Guides Hub](https://fujifenix.com/blog)
+- [Elevator Manufacturer in China: How to Choose a Shanghai Supplier](https://fujifenix.com/blog/elevator-manufacturer-china-shanghai)
+- [Elevator Export Documents & Technical Submittals Checklist](https://fujifenix.com/blog/elevator-export-documents-checklist)
+- [Passenger vs Home vs Freight Elevators](https://fujifenix.com/blog/passenger-home-freight-elevators)
+- [Escalators & Moving Walks Specification Guide](https://fujifenix.com/blog/escalators-moving-walks-guide)
+- [MRL vs. Machine-Room Elevators: Pit, Overhead, Speed & Cost Guide](https://fujifenix.com/blog/mrl-vs-machine-room-elevators)
+- [Elevator Shaft Size, Pit Depth & Load Capacity Guide](https://fujifenix.com/blog/elevator-shaft-size-pit-depth-chart)
+- [Elevator Modernization vs. Full Replacement Guide](https://fujifenix.com/blog/elevator-modernization-vs-replacement)
+- [Hospital Bed Lift vs. Passenger Elevator Guide](https://fujifenix.com/blog/hospital-bed-lift-vs-passenger-elevator)
+
+## Engineering & Web Team
+- [Development Team](https://fujifenix.com/developers)
+- [Yusra Ateeq](https://fujifenix.com/developers/yusra-ateeq)
+- [Syed Mujtaba Abbas](https://fujifenix.com/developers/syed-mujtaba-abbas)

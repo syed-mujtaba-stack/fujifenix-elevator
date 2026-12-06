@@ -12,6 +12,8 @@ import {
 import { urlFor } from "@/sanity/lib/image";
 import PageHero from "@/app/components/PageHero";
 import ProductSidebar from "@/app/components/ProductSidebar";
+import FaqList from "@/app/markets/_components/FaqList";
+import SectionTitle from "@/app/markets/_components/SectionTitle";
 import { PRODUCT_IMAGE_OVERRIDES } from "@/app/data/productImageOverrides";
 import { HERO_HEADINGS } from "@/app/data/content";
 import ProductDetailContent from "./ProductDetailContent";
@@ -200,6 +202,22 @@ export default async function ProductDetailPage({
           </aside>
           <div className="min-w-0 flex-1">
             <ProductDetailContent product={p} />
+
+            {/* Visible FAQ section matching the emitted FAQPage structured data */}
+            {productFaqs.length > 0 && (
+              <section className="border-t border-slate-200 bg-white py-14 md:py-16">
+                <div className="container-gutter">
+                  <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+                    <SectionTitle
+                      eyebrow="Product FAQ"
+                      title={`Questions about ${p.title}`}
+                      description="Technical specifications, shaft customization, safety compliance and delivery details."
+                    />
+                    <FaqList faqs={productFaqs} />
+                  </div>
+                </div>
+              </section>
+            )}
           </div>
         </div>
       </div>
