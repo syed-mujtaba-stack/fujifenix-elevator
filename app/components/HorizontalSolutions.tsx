@@ -89,39 +89,39 @@ export default function HorizontalSolutions({ products }: { products: SolutionPr
         className="hidden md:flex flex-col justify-between h-screen w-full overflow-hidden bg-white relative"
       >
         {/* Pinned Header Bar (Top 22%) */}
-        <div className="container-gutter pt-12 pb-6 flex-shrink-0">
-          <div className="flex items-center gap-3 mb-4">
+        <div className="container-gutter pt-8 lg:pt-12 pb-4 lg:pb-6 flex-shrink-0">
+          <div className="flex items-center gap-3 mb-3 lg:mb-4">
             <div className="w-8 h-px bg-[#0047BB]" />
             <span className="eyebrow text-[#0047BB]">WHAT WE BUILD</span>
           </div>
-          <div className="flex items-end justify-between pb-4">
+          <div className="flex items-end justify-between gap-6 pb-2 lg:pb-4">
             <h2
               className="heading text-[#0f172a]"
               style={{ fontSize: "var(--fs-h2)" }}
             >
               ENGINEERED SOLUTIONS <span className="text-[#0047BB]">FOR EVERY SCALE</span>
             </h2>
-            <p className="body-text max-w-xs text-slate-500 pb-1 text-right text-xs">
+            <p className="body-text max-w-xs text-slate-500 pb-1 text-right text-xs flex-shrink-0">
               Scroll down to explore all solutions →
             </p>
           </div>
         </div>
 
         {/* Horizontal Track Container (Bottom 78%) */}
-        <div className="flex-1 overflow-hidden relative">
+        <div className="flex-1 min-h-0 overflow-hidden relative">
           <div
             ref={trackRef}
-            className="flex h-full will-change-transform"
+            className="flex h-full min-h-0 will-change-transform"
             style={{ width: "max-content" }}
           >
             {SOLUTIONS.map((sol, i) => (
               <div
                 key={i}
-                className="flex-shrink-0 flex flex-row bg-white h-full px-4"
+                className="flex-shrink-0 flex flex-row bg-white h-full min-h-0 px-4"
                 style={{ width: "min(80vw, 1150px)" }}
               >
                 {/* Image — 50% */}
-                <div className="w-[50%] relative overflow-hidden h-full" style={{ minHeight: "200px" }}>
+                <div className="w-[50%] relative overflow-hidden h-full min-h-0">
                   <Image
                     src={sol.img}
                     alt={sol.imgAlt}
@@ -141,8 +141,8 @@ export default function HorizontalSolutions({ products }: { products: SolutionPr
                 </div>
 
                 {/* Details — 50% */}
-                <div className="w-[50%] flex flex-col px-8 md:px-12 lg:px-14 py-10 bg-white">
-                  <div className="eyebrow text-[#0047BB] mb-3">{sol.num}</div>
+                <div className="w-[50%] flex flex-col justify-center min-h-0 overflow-y-auto px-8 md:px-10 lg:px-14 py-6 lg:py-10 bg-white">
+                  <div className="eyebrow text-[#0047BB] mb-2 lg:mb-3">{sol.num}</div>
 
                   <h3
                     className="heading text-[#0f172a] mb-3 leading-tight"
@@ -153,9 +153,9 @@ export default function HorizontalSolutions({ products }: { products: SolutionPr
                     ))}
                   </h3>
 
-                  <div className="w-10 h-px bg-[#0047BB] mb-5" />
+                  <div className="w-10 h-px bg-[#0047BB] mb-4 lg:mb-5" />
 
-                  <p className="body-text text-slate-500 max-w-sm mb-8" style={{ fontSize: "15px", lineHeight: "1.7" }}>
+                  <p className="body-text text-slate-500 max-w-sm mb-5 lg:mb-8" style={{ fontSize: "15px", lineHeight: "1.7" }}>
                     {sol.desc}
                   </p>
 

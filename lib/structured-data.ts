@@ -6,6 +6,13 @@ import { PRIORITY_TIER_MARKETS } from "./market-priority";
 const BASE_URL = "https://fujifenix.com";
 
 export function organizationSchema() {
+  const areaServedNames = [
+    "China",
+    ...PRIORITY_TIER_MARKETS[1].map((market) => market.name),
+    ...PRIORITY_TIER_MARKETS[2].map((market) => market.name),
+    ...PRIORITY_TIER_MARKETS[3].map((market) => market.name),
+  ];
+
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -16,16 +23,11 @@ export function organizationSchema() {
     logo: `${BASE_URL}/FUJI%20FENIX%20(1).svg`,
     image: `${BASE_URL}/building-exterior.jpg`,
     description: "Total Solution for Vertical Transportation — High-performance passenger elevators, panoramic lifts, freight elevators, and escalators.",
-    areaServed: [
-      ...PRIORITY_TIER_MARKETS[1].map((market) => ({
-        "@type": "Country",
-        name: market.name,
-      })),
-      ...PRIORITY_TIER_MARKETS[2].map((market) => ({
-        "@type": "Country",
-        name: market.name,
-      })),
-    ],
+    areaServed: [...new Set(areaServedNames)].map((name) => ({
+      "@type": "Country",
+      name,
+    })),
+    knowsLanguage: ["en", "zh", "hi", "ar", "es", "ru"],
     address: {
       "@type": "PostalAddress",
       streetAddress: "Building 2, No. 315 Weichang Road",

@@ -54,7 +54,14 @@ export const metadata: Metadata = {
     GLOBAL_MARKET_KEYWORDS,
     MARKET_KEYWORDS
   ),
-  verification: { google: "QCYK7KIg9f2yKjSAsu63MtlI0zIRtadlunap1k7rzJY" },
+  verification: {
+    google: "QCYK7KIg9f2yKjSAsu63MtlI0zIRtadlunap1k7rzJY",
+    other: {
+      ...(process.env.NEXT_PUBLIC_BAIDU_SITE_VERIFICATION
+        ? { "baidu-site-verification": process.env.NEXT_PUBLIC_BAIDU_SITE_VERIFICATION }
+        : {}),
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -105,15 +112,17 @@ export default function RootLayout({
         {/* PWA (Phase D) — admin installable + offline shell */}
         <link rel="manifest" href="/manifest.webmanifest" />
         <meta name="theme-color" content="#0047BB" />
-        <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+        <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="apple-touch-icon" href="/favicon.png" />
 
         {/* Structured Data — Global */}
         <StructuredData schema={organizationSchema()} />
         <StructuredData schema={localBusinessSchema()} />
         <StructuredData schema={websiteSchema()} />
 
-        {/* Google Tag Manager — container GTM-T327GH45 (site-wide, immediately after <head>) */}
-        <Script id="google-tag-manager-init" strategy="beforeInteractive">
+        {/* Google Tag Manager — container GTM-T327GH45. Loaded after hydration so
+            blocked/slow third-party scripts (common in China) do not block rendering. */}
+        <Script id="google-tag-manager-init" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtm(){dataLayer.push(arguments);}
@@ -123,7 +132,7 @@ export default function RootLayout({
         </Script>
         <Script
           id="google-tag-manager"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
           async
           src="https://www.googletagmanager.com/gtm.js?id=GTM-T327GH45"
         />

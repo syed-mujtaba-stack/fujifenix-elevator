@@ -101,7 +101,13 @@ function Disclaimer({ text }: { text: string }) {
   );
 }
 
-export default function ProductDetailContent({ product }: { product: ProductData }) {
+export default function ProductDetailContent({
+  product,
+  faqs,
+}: {
+  product: ProductData;
+  faqs?: { question: string; answer: string }[];
+}) {
   const ref = useRef<HTMLElement>(null);
   const [zoom, setZoom] = useState<{ src: string; alt: string } | null>(null);
 
@@ -481,6 +487,41 @@ export default function ProductDetailContent({ product }: { product: ProductData
             </div>
             <p className="mt-4 mb-8 border-l-2 border-[#0047BB]/30 pl-4 text-[13px] leading-relaxed text-slate-500">Images are for illustrative purposes only. Actual product may vary according to project requirements and selected specifications.</p>
             <SectionCta />
+          </div>
+        </section>
+      )}
+
+      {faqs && faqs.length > 0 && (
+        <section className="bg-[#f8fafc] border-t border-slate-200/80">
+          <div className="container-gutter py-16 md:py-20">
+            <SectionHeading
+              eyebrow="FREQUENTLY ASKED QUESTIONS"
+              title="PRODUCT\nQUESTIONS"
+              description={`Common questions about ${product.title} specifications, customization, and project supply.`}
+            />
+            <div className="max-w-4xl space-y-4">
+              {faqs.map((faq, index) => (
+                <details
+                  key={`${index}-${faq.question}`}
+                  className="group border border-slate-200 bg-white p-5 md:p-6"
+                >
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-6 [&::-webkit-details-marker]:hidden">
+                    <span className="text-[15px] font-semibold leading-snug text-[#0f172a] md:text-base">
+                      {faq.question}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border border-slate-300 text-[16px] leading-none text-[#0047BB] transition-transform duration-300 group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-4 max-w-3xl text-[14px] leading-relaxed text-slate-600 md:text-[15px]">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
       )}

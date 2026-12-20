@@ -199,7 +199,7 @@ export default async function ProductDetailPage({
             </div>
           </aside>
           <div className="min-w-0 flex-1">
-            <ProductDetailContent product={p} />
+            <ProductDetailContent product={p} faqs={productFaqs} />
           </div>
         </div>
       </div>

@@ -80,8 +80,8 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(data.title, {
       body: data.body,
-      icon: "/icons/icon.svg",
-      badge: "/icons/icon.svg",
+      icon: "/favicon.png",
+      badge: "/favicon.png",
       tag: data.tag || "admin",
       data: { url: data.url },
     })
